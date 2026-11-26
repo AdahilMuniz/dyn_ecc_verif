@@ -62,8 +62,8 @@ class tbec_rsc_burst_pattern_seq extends dyn_ecc_base_seq;
            total_by_k[nbits]++;
 
            // ---- Insert Error ---
-           flip_bits_mask(.mask(mask[ENC_WORD_WIDTH-1:(ENC_WORD_WIDTH/2)]), .up_down(1'b0), .addr(addr));
-           flip_bits_mask(.mask(mask[(ENC_WORD_WIDTH/2)-1:0]), .up_down(1'b1), .addr(addr));
+           flip_bits_mask(.mask(mask[ENC_WORD_WIDTH-1:(ENC_WORD_WIDTH/2)]), .up_down(1'b1), .addr(addr));
+           flip_bits_mask(.mask(mask[(ENC_WORD_WIDTH/2)-1:0]), .up_down(1'b0), .addr(addr));
 
            // ---- READ (same address) ----
            rd = sram_seq_item::type_id::create("rd");
